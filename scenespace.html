@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEONSPACE ☆</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: url('https://cur.cursors-4u.net/cursors/cur-9/cur817.cur'), auto;
+    }
+
+    body {
+      background:
+        linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+        url('https://i.pinimg.com/736x/94/dc/49/94dc499d7214c20c2424ea02624e1e84.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: 'Comic Neue', cursive;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    marquee {
+      background: hotpink;
+      color: yellow;
+      padding: 10px;
+      font-weight: bold;
+      border-bottom: 3px dashed cyan;
+      text-shadow: 2px 2px black;
+    }
+
+    .layout {
+      width: 1200px;
+      max-width: 95%;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: rgba(0, 0, 40, 0.75);
+      border: 4px ridge cyan;
+      padding: 15px;
+      box-shadow: 0 0 15px cyan;
+      backdrop-filter: blur(3px);
+    }
+
+    .profile {
+      text-align: center;
+      position: sticky;
+      top: 15px;
+    }
+
+    .profile img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid hotpink;
+      box-shadow: 0 0 20px hotpink;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 18px;
+      color: cyan;
+      text-shadow: 3px 3px hotpink;
+      margin-bottom: 15px;
+      line-height: 1;
+    }
+
+    .status {
+      background: black;
+      border: 2px dashed lime;
+      padding: 10px;
+      margin-top: 15px;
+      color: lime;
+      font-weight: bold;
+    }
+
+    .music-player {
+      margin-top: 20px;
+      background: linear-gradient(45deg, hotpink, purple);
+      padding: 15px;
+      border: 3px solid white;
+    }
+
+    .music-player h3 {
+      margin-bottom: 10px;
+      color: yellow;
+    }
+
+    .blink {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .main-header {
+      background: linear-gradient(90deg, hotpink, cyan, lime);
+      padding: 20px;
+      text-align: center;
+      border: 4px outset white;
+      margin-bottom: 20px;
+    }
+
+    .main-header h2 {
+      font-size: 40px;
+      font-family: 'Press Start 2P', cursive;
+      color: white;
+      text-shadow: 4px 4px black;
+      line-height: 1.5;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .nav a {
+      background: black;
+      color: cyan;
+      padding: 10px 15px;
+      text-decoration: none;
+      border: 2px solid hotpink;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      background: hotpink;
+      color: yellow;
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    .feed-post {
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.08);
+      border: 2px dashed hotpink;
+      padding: 15px;
+    }
+
+    .feed-post h3 {
+      color: cyan;
+      margin-bottom: 10px;
+    }
+
+    .feed-post img {
+      width: 100%;
+      border: 3px solid cyan;
+      margin-top: 10px;
+    }
+
+    .friends {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .friend {
+      text-align: center;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+      border: 2px solid lime;
+    }
+
+    .friend img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid hotpink;
+    }
+
+    .glitter {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image: url('https://i.pinimg.com/736x/5b/2c/74/5b2c7432f0811f1317f4d2aaca71c6b6.jpg');
+      opacity: 0.12;
+      mix-blend-mode: screen;
+    }
+
+    footer {
+      text-align: center;
+      margin: 40px 0;
+      color: cyan;
+      text-shadow: 2px 2px black;
+      font-size: 18px;
+    }
+
+    .visitor-counter {
+      margin-top: 20px;
+      background: black;
+      padding: 10px;
+      border: 2px dotted yellow;
+      color: yellow;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile {
+        position: relative;
+      }
+
+      .main-header h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glitter"></div>
+
+<marquee scrollamount="10">
+  ★彡 welcome 2 NEONSPACE !!! add me 2 ur top friends xD ★彡 status: emotionally unstable but serving cunt ☆
+</marquee>
+
+<div class="layout">
+
+  <aside class="box profile">
+    <img src="https://i.pinimg.com/736x/4f/2e/50/4f2e50d1829447cf1c046c72a76df3d9.jpg" alt="profile">
+
+    <h2>st0l3.ur.h34rt</h2>
+
+    <p><span class="blink">● ONLINE NOW</span></p>
+
+    <div class="status">
+      Listening to:
+      <br><br>
+      <b>adore - dancing while the world burns</b>
+    </div>
+
+    <div class="music-player">
+      <h3>♫ MY PLAYLIST ♫</h3>
+      <p>▶ Indie rock</p>
+      <p>▶ Vocaloids</p>
+      <p>▶ BBNOS</p>
+      <p>▶ Other peak music 💿</p>
+    </div>
+
+    <div class="visitor-counter">
+      VISITORS: 2
+    </div>
+  </aside>
+
+  <main>
+
+    <section class="main-header box">
+      <h2>NEONSPACE</h2>
+      <p>The internet before corporations turned every app into a dopamine harvesting machine wearing beige minimalism.</p>
+
+      <div class="nav">
+        <a href="#">HOME</a>
+        <a href="#">BLOG</a>
+        <a href="#">PHOTOS</a>
+        <a href="#">TOP 8</a>
+        <a href="#">MESSAGES</a>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2 style="color:hotpink; margin-bottom:20px;">☆ BULLETIN BOARD ☆</h2>
+
+      <div class="feed-post">
+        <h3>NEW PROFILE THEME DROPPED</h3>
+        <p>
+          spent few hours making this website just to like.. not be able to post it cuz I dont have a domain. WORTH A SINGLE MINUTE
+        </p>
+        <img src="https://i.pinimg.com/736x/cb/c4/9d/cbc49d3e21f1201602685b1a114f591a.jpg" alt="gaming">
+      </div>
+
+      <div class="feed-post">
+        <h3>TOP FRIENDS DRAMA</h3>
+        <p>
+          Blocked someone over a fight about Aftonsparv and global problems
+        </p>
+      </div>
+    </section>
+
+    <section class="box" style="margin-top:20px;">
+      <h2 style="color:cyan; margin-bottom:20px;">★ TOP FRIENDS ★</h2>
+
+      <div class="friends">
+
+        <div class="friend">
+          <img src="https://i.pinimg.com/736x/4f/a5/97/4fa5976817f38b6be6c27d2dbeebeae1.jpg">
+          <p>SceneQueen</p>
+        </div>
+
+        <div class="friend">
+          <img src="https://i.pinimg.com/736x/8d/52/81/8d52814275bd8eb65b6a96ac55fdfe73.jpg">
+          <p>RawrBoy</p>
+        </div>
+
+        <div class="friend">
+          <img src="https://i.pinimg.com/1200x/53/e0/b7/53e0b752e2a544353abc1d027feed4bf.jpg">
+          <p>CyberKitty</p>
+        </div>
+
+        <div class="friend">
+          <img src="https://i.pinimg.com/736x/f2/db/5d/f2db5d74d1e85dbc2afd70a15c23c6e6.jpg">
+          <p>Gl1tch</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<footer>
+  <p>© 2007-2026 NEONSPACE ☆ best viewed on a suspiciously overheating laptop</p>
+</footer>
+
+</body>
+</html>

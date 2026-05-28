@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunday</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      overflow: hidden;
+    }
+
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)),
+        url('https://i.pinimg.com/736x/05/4d/37/054d37c0c779e6a9855a623c4ae7f755.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: -1;
+    }
+
+    .character {
+      position: absolute;
+      bottom: 170px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      border-radius: 20px;
+      border: 4px solid white;
+      box-shadow: 0 0 25px rgb(250, 246, 210);
+    }
+
+    .dialogue-box {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.82);
+      padding: 25px;
+      border-top: 4px solid rgb(146, 177, 255);
+    }
+
+    .name {
+      font-size: 28px;
+      color: rgb(249, 239, 152);
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .text {
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .choices {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: rgb(113, 144, 150);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: rgb(255, 242, 105);
+      color: black;
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<img
+  class="character"
+  src="https://i.pinimg.com/736x/93/bd/bf/93bdbf737bf662336aeb2b5eefe65a27.jpg"
+  alt="character"
+>
+
+<div class="dialogue-box">
+
+  <div class="name">Sunday</div>
+
+  <div class="text" id="dialogue">
+      "Oh... I thought you were already gone."
+      "its really late, you know?"
+  </div>
+
+  <div class="choices">
+    <button onclick="choice1()">Stay quiet</button>
+    <button onclick="choice2()">I don't prefer taking work home.</button>
+    <button onclick="choice3()">"Would you like to eat dinner with me?"</button>
+  </div>
+
+</div>
+
+<script>
+  function choice1() {
+    document.getElementById("dialogue").innerHTML =
+      '"You really are quiet, aren’t you?" Sunday says while looking at you with a small smile.';
+  }
+
+  function choice2() {
+    document.getElementById("dialogue").innerHTML =
+      '"Haha, well, that’s a good thing, I guess. Overwoking sucks." Sunday says with a soft smile.';
+  }
+
+  function choice3() {
+    document.getElementById("dialogue").innerHTML =
+      '"Wait... seriously?!" Sunday smiles softly.';
+  }
+</script>
+
+</body>
+</html>
